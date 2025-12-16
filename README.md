@@ -1,53 +1,223 @@
-# 👨‍💼 [Headshot AI](https://headshots-starter.vercel.app/) - Professional Headshots with AI (powered by Astria.ai)
+# 👨‍💼 Headshot AI - Professional Headshots with AI (Powered by Astria)
 
-Introducing Headshot AI, an open-source project from [Astria](https://www.astria.ai/) that generates Professional AI Headshots in minutes.
+Generate professional AI headshots in minutes using [Astria AI](https://www.astria.ai/). This is an open-source starter kit built with modern web technologies.
 
-This project was built to give developers & makers a great starting point into building AI applications. This is your launch pad - fork the code, modify it, and make it your own to build a popular AI SaaS app.
+## 🚀 Features
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fleap-ai%2Fheadshots-starter%2Ftree%2Fmain&env=ASTRIA_API_KEY,APP_WEBHOOK_SECRET&envDescription=Set%20up%20environment%20variables%20for%20Leap%20AI%20and%20redirect%20URL%20in%20Supabase%20Auth%20dashboard.%20See%20.env.local.example%20for%20full%20config%20with%20Resend%20and%20Stripe.&envLink=https%3A%2F%2Fgithub.com%2Fleap-ai%2Fheadshots-starter%2Fblob%2Fmain%2F.env.local.example&project-name=headshots-starter-clone&repository-name=headshots-starter-clone&demo-title=AI%20Headshot%20Generator&demo-description=A%20Professional%20AI%20headshot%20generator%20starter%20kit%20powered%20by%20Next.js%2C%20Leap%20AI%2C%20and%20Vercel&demo-url=https%3A%2F%2Fwww.getheadshots.ai%2F&demo-image=https%3A%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F1CEDfTwO5vPEiNMgN2Y1t6%2F245d1e0c11c4d8e734fbe345b9ecdc7c%2Fdemo.png&integration-ids=oac_VqOgBHqhEoFTPzGkPd7L0iH6&external-id=https%3A%2F%2Fgithub.com%2Fleap-ai%2Fheadshots-starter%2Ftree%2Fmain)
+- ✨ AI-powered professional headshot generation
+- 🎯 Model training with custom prompts (Packs)
+- 👤 User authentication with Supabase
+- 💾 Image storage and management
+- 📧 Email notifications with Resend (optional)
+- 💳 Payment processing with Stripe (optional)
+- 🎨 Beautiful UI with Tailwind CSS & Shadcn
+- ⚡ Fast, serverless deployment
 
-[![Headshot AI Demo](/public/new-demo.png)](https://headshots-starter.vercel.app/)
+## 🛠️ Tech Stack
 
-## Incoming changes
+- **Frontend**: Next.js 14, React 18, TypeScript
+- **UI**: Tailwind CSS, Shadcn Components
+- **Backend**: Next.js API Routes, Node.js
+- **Database**: Supabase (PostgreSQL)
+- **Authentication**: Supabase Auth
+- **AI**: Astria.ai (model training & inference)
+- **Storage**: Vercel Blob
+- **Deployment**: Vercel
+- **Optional**: Stripe (payments), Resend (email)
 
-Incoming [PR]((https://github.com/astriaai/headshots-starter/pull/121)) has been merged to allow usage of  Astria's packs API which helps you avoid hardcoding prompts in your code as well as offering different packs of prompts, and switching to the new Flux model fine-tuning easily.
-Read more on advantage of using packs [Astria's documentation](https://docs.astria.ai/docs/api/pack/pack/).
+## 📋 Prerequisites
 
-When migrating to the new packs api, add to your vercel environment:
-```text
+- Node.js 18+ and npm/yarn
+- Astria API Key ([Get one here](https://www.astria.ai/pricing))
+- Supabase account ([supabase.com](https://supabase.com))
+- Vercel account for deployment (optional)
+
+## ⚙️ Environment Variables
+
+Create a `.env.local` file in the root directory:
+
+```env
+# Astria (Required)
+ASTRIA_API_KEY=your_astria_api_key
+ASTRIA_TEST_MODE=false
+
+# Supabase (Required)
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+
+# Webhook
+APP_WEBHOOK_SECRET=your_webhook_secret
+
+# Storage
+BLOB_READ_WRITE_TOKEN=your_vercel_blob_token
+
+# Packs Configuration (Optional)
 NEXT_PUBLIC_TUNE_TYPE=packs
 PACK_QUERY_TYPE=both
+
+# Email (Optional)
+RESEND_API_KEY=your_resend_api_key
+
+# Payments - Stripe (Optional)
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
+NEXT_PUBLIC_STRIPE_IS_ENABLED=false
+
+# Deployment
+DEPLOYMENT_URL=https://your-domain.com
 ```
 
-![Headshot AI Packs](assets/headshots-packs.png)
-Here is how it looks
+## 🚀 Getting Started
 
-## Important Environment Variable Change
+### 1. Clone & Install Dependencies
 
-**Note:** The environment variable `VERCEL_URL` has been renamed to `DEPLOYMENT_URL` for consistency across the codebase. If you're updating from a previous version, please update your environment variables accordingly. This change makes the application more platform-agnostic and clearer for deployments on any hosting provider, not just Vercel.
+```bash
+git clone https://github.com/astriaai/headshots-starter.git
+cd headshots-starter
+npm install
+```
 
-## How It Works
+### 2. Configure Supabase
 
-Live demo **[here](https://getheadshots.ai)**.
+1. Create a new Supabase project
+2. Copy your `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+3. Run migrations to set up database tables:
 
-The app is powered by:
+```bash
+npm run update-types
+```
 
-- 🚀 [Astria](https://www.astria.ai/) for AI model training & inference
-- ▲ [Next.js](https://nextjs.org/) for app and landing page
-- 🔋 [Supabase](https://supabase.com/) for DB & Auth
-- 📩 [Resend](https://resend.com/) (optional) to email user when headshots are ready
-- ⭐️ [Shadcn](https://ui.shadcn.com/) with [Tailwind CSS](https://tailwindcss.com/) for styles
-- ▲ [Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fleap-ai%2Fheadshots-starter%2Ftree%2Fmain&env=ASTRIA_API_KEY,APP_WEBHOOK_SECRET&envDescription=Set%20up%20environment%20variables%20for%20Leap%20AI%20and%20redirect%20URL%20in%20Supabase%20Auth%20dashboard.%20See%20.env.local.example%20for%20full%20config%20with%20Resend%20and%20Stripe.&envLink=https%3A%2F%2Fgithub.com%2Fleap-ai%2Fheadshots-starter%2Fblob%2Fmain%2F.env.local.example&project-name=headshots-starter-clone&repository-name=headshots-starter-clone&demo-title=AI%20Headshot%20Generator&demo-description=A%20Professional%20AI%20headshot%20generator%20starter%20kit%20powered%20by%20Next.js%2C%20Leap%20AI%2C%20and%20Vercel&demo-url=https%3A%2F%2Fwww.getheadshots.ai%2F&demo-image=https%3A%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F1CEDfTwO5vPEiNMgN2Y1t6%2F245d1e0c11c4d8e734fbe345b9ecdc7c%2Fdemo.png&integration-ids=oac_VqOgBHqhEoFTPzGkPd7L0iH6&external-id=https%3A%2F%2Fgithub.com%2Fleap-ai%2Fheadshots-starter%2Ftree%2Fmain) for deployments
-- 💳 [Stripe](https://stripe.com/) for billing
+### 3. Setup Astria API
 
-[![Headshot AI Explainer](/public/new-explainer.png)](https://www.astria.ai/)
+1. Get your API key from [Astria Dashboard](https://www.astria.ai/)
+2. Add to `.env.local`
 
-## Running Locally
+### 4. Run Development Server
 
-To create your own Headshot AI app, follow these steps:
+```bash
+npm run dev
+```
 
-**Note**
-Training models is only available on paid plans. You'll need an active [Astria API Key](<[url](https://www.astria.ai/pricing)>) to train models.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 📁 Project Structure
+
+```
+headshots-starter/
+├── app/                    # Next.js App Router
+│   ├── api/               # API routes
+│   ├── auth/              # Authentication pages
+│   ├── login/             # Login page
+│   ├── overview/          # Dashboard
+│   │   └── models/        # User models
+│   └── layout.tsx         # Root layout
+├── components/            # React components
+│   ├── ui/               # Shadcn UI components
+│   ├── realtime/         # Supabase realtime
+│   └── homepage/         # Landing page
+├── lib/                  # Utilities & helpers
+├── types/                # TypeScript types
+├── public/               # Static assets
+└── .env.local           # Environment variables
+```
+
+## 🔑 Key Features Explained
+
+### Model Training
+Users can create AI models by uploading images. The system will train a custom model using Astria's API with the selected prompts from Packs.
+
+### Packs API
+Packs allow organizing and reusing prompt templates without hardcoding them in the application. Switch between different packs for different use cases.
+
+### Real-time Updates
+Supabase real-time listeners update the UI instantly when model training completes.
+
+### Image Storage
+Images are stored using Vercel Blob storage with secure access tokens.
+
+## 🚢 Deployment
+
+### Deploy to Vercel
+
+The easiest way to deploy is with [Vercel](https://vercel.com/):
+
+1. Push your code to GitHub
+2. Connect your GitHub repo to Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy
+
+```bash
+vercel
+```
+
+### Deploy Elsewhere
+
+The app is fully Node.js compatible and can be deployed to any Node.js hosting:
+
+- AWS Lambda / Amplify
+- Google Cloud Run
+- Azure App Service
+- Heroku
+- DigitalOcean
+- Railway
+
+## 🔗 API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/train-model` | POST | Start model training |
+| `/api/inspect-image` | POST | Analyze image for training |
+| `/api/upscale` | POST | Upscale image (optional) |
+| `/auth/callback` | GET | OAuth callback handler |
+
+## 🐛 Troubleshooting
+
+### Models not training?
+- Verify Astria API key is correct
+- Check that images meet requirements
+- Review Astria dashboard for errors
+
+### Database connection errors?
+- Verify Supabase credentials
+- Check database tables are created
+- Ensure network can reach Supabase
+
+### Storage issues?
+- Verify Vercel Blob token
+- Check file upload size limits
+- Review storage quota
+
+## 📚 Documentation
+
+- [Astria Docs](https://docs.astria.ai/)
+- [Next.js Docs](https://nextjs.org/docs)
+- [Supabase Docs](https://supabase.com/docs)
+- [Vercel Docs](https://vercel.com/docs)
+
+## 📝 License
+
+MIT License - see LICENSE.md for details
+
+## 🤝 Contributing
+
+Contributions are welcome! Please open an issue or submit a pull request.
+
+## 💬 Support
+
+For issues and questions:
+- [GitHub Issues](https://github.com/astriaai/headshots-starter/issues)
+- [Astria Support](https://www.astria.ai/support)
+- [Supabase Support](https://supabase.com/support)
+
+## 🙏 Acknowledgments
+
+Built with:
+- [Astria AI](https://www.astria.ai/) for AI capabilities
+- [Next.js](https://nextjs.org/) for the framework
+- [Supabase](https://supabase.com/) for the backend
+- [Shadcn](https://ui.shadcn.com/) for UI components
+
 
 ### 1. Vercel template
 

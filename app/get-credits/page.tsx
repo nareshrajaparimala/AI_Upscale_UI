@@ -1,7 +1,7 @@
 import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import StripePricingTable from "@/components/stripe/StripeTable";
+import CreditPurchase from "@/components/credits/CreditPurchase";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +17,8 @@ export default async function Index() {
   }
 
   return (
-    <StripePricingTable user={user} />
+    <div className="container mx-auto px-4 py-8">
+      <CreditPurchase />
+    </div>
   );
 }
